@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Love Letter for Pondatii</title>
+  <style>
+    body {
+      background: linear-gradient(135deg, #ffe6f0, #e0bbfe);
+      font-family: 'Georgia', serif;
+      color: #900048;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .container {
+      background: #fff0fa;
+      border-radius: 20px;
+      box-shadow: 0 5px 32px #8e44ad50;
+      padding: 2em 3em;
+      max-width: 370px;
+      text-align: center;
+    }
+    .question, .love-letter {
+      margin: 1.5em 0;
+    }
+    .input-field {
+      padding: 0.5em;
+      border-radius: 10px;
+      border: 1px solid #e0bbfe;
+      margin-top: 1em;
+      font-size: 1.1em;
+      width: 60%;
+      color: #900048;
+    }
+    button {
+      background: #e0bbfe;
+      color: #900048;
+      border: none;
+      border-radius: 10px;
+      padding: 0.7em 2em;
+      cursor: pointer;
+      font-weight: bold;
+      margin-top: 1.5em;
+      font-size: 1.1em;
+      transition: background 0.2s;
+    }
+    button:hover {
+      background: #ffe6f0;
+    }
+    .hidden {
+      display: none;
+    }
+    .letter-text {
+      background: #ffeeff;
+      border-radius: 10px;
+      padding: 1em;
+      font-size: 1.1em;
+      color: #900048;
+      white-space: pre-wrap;
+      text-align: left;
+      box-shadow: inset 0 0 10px #d9a8e3;
+    }
+    .love-title {
+      font-size: 1.5em;
+      font-weight: bold;
+      color: #c873e2;
+      margin-top: 0.5em;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="question" id="questionBox">
+      <div class="love-title">For Pondatii 💜</div>
+      <p>What date did we start dating? <br>
+         <input type="number" class="input-field" id="dateInput" placeholder="Enter the date..." />
+      </p>
+      <button onclick="validateAnswer()">Next</button>
+      <div id="errorMsg" style="color:red; margin-top: 0.5em;"></div>
+    </div>
+
+    <div class="love-letter hidden" id="loveLetterBox">
+      <h2>Your Love Letter 💌</h2>
+      <div class="letter-text" id="loveLetterText"></div>
+      <p style="margin-top: 1em; font-style: italic; color: #c873e2;">With love, Rathin Raja</p>
+    </div>
+  </div>
+
+  <script>
+    const loveLetterContent = `From the moment we started our journey on the 5th, my life has felt sweeter and brighter. Your smile lights up my days, and your love fills my heart with joy.
+
+Every moment with you is a treasure, and I look forward to making countless more memories together. I hope our future — and our upcoming date — is full of happiness. I’m truly lucky to have a GF/Pondatii/Princess like you in my life and in my future.
+
+Happy 1 Month, baby.
+I want this 1 month to grow into 1 year, then into 10, and one day into the moment we get married.
+
+With all my love,
+Rathin Raja (Mama)`;
+
+    function validateAnswer() {
+      let answer = document.getElementById('dateInput').value;
+      let errorMsg = document.getElementById('errorMsg');
+
+      if(answer === "5") {
+        showSecondQuestion();
+      } else {
+        errorMsg.textContent = "Hmm... Try again!";
+      }
+    }
+
+    function showSecondQuestion() {
+      document.getElementById('questionBox').innerHTML = `
+        <div class="love-title">For Grape 💜</div>
+        <p>What am I for you? <br>
+           <input type="text" class="input-field" id="mamaInput" placeholder="Type your answer..." />
+        </p>
+        <button onclick="validateSecond()">Next</button>
+        <div id="errorMsg2" style="color:red; margin-top: 0.5em;"></div>
+      `;
+    }
+
+    function validateSecond() {
+      let ans = document.getElementById('mamaInput').value.trim().toLowerCase();
+      let errorMsg2 = document.getElementById('errorMsg2');
+
+      if(ans === "mama") {
+        document.getElementById('questionBox').classList.add('hidden');
+        document.getElementById('loveLetterBox').classList.remove('hidden');
+        document.getElementById('loveLetterText').textContent = loveLetterContent;
+      } else {
+        errorMsg2.textContent = "Nopeee, try again! 💜";
+      }
+    }
+  </script>
+</body>
+</html>
